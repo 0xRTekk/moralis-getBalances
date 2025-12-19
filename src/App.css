@@ -1,0 +1,115 @@
+.app {
+  padding: 24px;
+  font-family: sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  flex-direction: column; /* stack hero and card vertically */
+}
+
+/* card styles */
+.card {
+  background-color: #1D1E29; /* card color */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 127, 255, 0.12); /* light blue shadow */
+  width: 720px;
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+}
+
+/* Header holds the title and the form */
+.card-header {
+  padding: 20px;
+  display: flex;
+  flex-direction: column; /* stacked vertically */
+  gap: 12px;
+  align-items: flex-start; /* align to left */
+  justify-content: center;
+  border-bottom: 1px solid rgba(15, 127, 255, 0.08); /* divider */
+}
+
+/* body holds results */
+.card-body {
+  padding: 20px;
+}
+
+/* H1 color per spec */
+h1 {
+  margin: 0;
+  color: #0F7FFF;
+  font-size: 1.6rem;
+}
+
+/* adjust form layout inside header */
+.form {
+  margin: 0; /* remove bottom margin since it's in header */
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%; /* take full header width */
+}
+
+/* input wrapper to position the icon inside */
+.input-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* give space for the icon on the right */
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 40px 8px 8px; /* right padding to accommodate icon */
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  color: inherit;
+}
+
+/* inline search button inside the input */
+.search-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #9fbfff; /* subtle blue tint */
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.search-btn:hover {
+  background: rgba(15,127,255,0.08);
+  color: #0F7FFF;
+}
+.search-btn svg {
+  display: block;
+  stroke: currentColor;
+}
+
+.error {
+  color: #ff6b6b;
+}
+
+.empty {
+  color: #9b9b9b; /* grey for empty state */
+  margin: 0;
+}
+
+.result {
+  margin-top: 16px;
+  background: rgba(255,255,255,0.02);
+  padding: 12px;
+  border-radius: 8px;
+  overflow: auto;
+  color: #e6eef8;
+}

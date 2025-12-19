@@ -1,0 +1,16 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 24px;
+  padding-top: 12px;
+}
+
+.hero-logo {
+  width: 520px;
+  max-width: 90%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 20px rgba(15,127,255,0.12));
+}

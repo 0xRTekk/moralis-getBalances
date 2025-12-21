@@ -1,5 +1,4 @@
 import { useState } from "react";
-// import { getWalletBalance } from "./api/moralis";
 import "./App.css";
 import SearchIcon from "./components/SearchIcon";
 import Hero from "./components/Hero";
@@ -8,13 +7,11 @@ export default function App() {
   const [address, setAddress] = useState("");
   const [balances, setBalances] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
   async function handleSubmit(e) {
     e.preventDefault();
 
     setLoading(true);
-    setError(null);
     setBalances(null);
 
     const options = {
@@ -30,9 +27,12 @@ export default function App() {
       options
     )
       .then((response) => response.json())
-      .then((response) => setBalances(response))
-      .catch((err) => setError(err.message))
-      .finally(setLoading(false));
+      .then((response) => {
+        console.log(response);
+        setBalances(response.result);
+      })
+      .catch((err) => console.log(err.message))
+      .finally(() => setLoading(false));
   }
 
   return (
@@ -61,13 +61,21 @@ export default function App() {
 
         <div className="card-body">
           {loading && <p>Loading...</p>}
-          {error && <p className="error">{error}</p>}
 
-          {balances && (
-            <pre className="result">{JSON.stringify(balances, null, 2)}</pre>
-          )}
-
-          {!loading && !error && !balances && (
+          {balances?.length ? (
+            <ul className="balances-list">
+              {balances.map((token) => (
+                <li key={token.token_address} className="balance-item">
+                  <img className="token-logo" src={token.thumbnail}/>
+                  <p className="token-name">{token.name} ({token.symbol})</p>
+                  <p className="token-balance">
+                    Balance: {(Number(token.balance) / 10 ** token.decimals).toFixed(2)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            !loading &&
             <p className="empty">No token balances for the moment</p>
           )}
         </div>

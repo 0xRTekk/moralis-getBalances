@@ -113,3 +113,54 @@ h1 {
   overflow: auto;
   color: #e6eef8;
 }
+
+.balances-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.balance-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* left: logo+name, right: balance */
+  gap: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.01);
+}
+
+/* token image */
+.token-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* keep name and balance paragraphs inline and remove default margins */
+.token-name,
+.token-balance {
+  margin: 0;
+}
+
+/* push name to the left group so balance sits on the right */
+.token-name {
+  margin-left: 12px;
+  color: #e6eef8;
+  font-weight: 600;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.token-balance {
+  color: #9b9b9b;
+  white-space: nowrap;
+  margin-left: 12px;
+}
